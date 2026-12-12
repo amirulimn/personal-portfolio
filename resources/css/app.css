@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@source "../js";
+
+:root {
+    font-family: 'Inter', Arial, sans-serif;
+    color: #f4f4f5;
+    background-color: #09090b;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+::selection {
+    background-color: #818cf8;
+    color: white;
+}
+
+/* Prevent fixed navbar from covering sections */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Smooth scrolling for navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent horizontal page overflow */
+body {
+    overflow-x: clip;
+}
+
+/* Disable tap highlight on mobile */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
