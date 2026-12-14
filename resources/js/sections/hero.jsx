@@ -1,16 +1,18 @@
+import { useState } from 'react';
+import ResumeModal from '../components/ResumeModal';
 import { motion, useReducedMotion } from 'motion/react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 import {
     ArrowUpRight,
     ArrowDown,
-    Code2,
-    Briefcase,
-    MapPin
+    MapPin,
+    FileText,
 } from 'lucide-react';
 
 export default function Hero() {
 
+    const [isResumeOpen, setIsResumeOpen] = useState(false);
     const reduceMotion = useReducedMotion();
 
     return (
@@ -121,36 +123,60 @@ export default function Hero() {
 
                     {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row
-                                    gap-3 sm:gap-4 mb-10">
+                                    flex-wrap items-stretch sm:items-center
+                                    gap-3 sm:gap-4 mb-8">
 
-                        <a
+                        {/* Explore Projects Button */}
+                        <motion.a
                             href="#projects"
-                            className="inline-flex items-center
-                                       justify-center gap-2
-                                       bg-indigo-500 text-white
-                                       px-6 py-3.5 rounded-xl
-                                       font-medium
-                                       hover:bg-indigo-400
-                                       hover:-translate-y-1
-                                       transition-all duration-300"
+                            whileHover={reduceMotion ? undefined : { y: -3 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                            className="inline-flex items-center justify-center
+                                    gap-2 px-6 py-3.5 rounded-xl
+                                    bg-indigo-600 text-white
+                                    hover:bg-indigo-700
+                                    font-medium text-sm sm:text-base
+                                    transition-colors duration-300
+                                    w-full sm:w-auto"
                         >
                             Explore my work
                             <ArrowUpRight size={18} />
-                        </a>
+                        </motion.a>
 
-                        <a
+                        {/* Get in Touch Button */}
+                        <motion.a
                             href="#contact"
-                            className="inline-flex items-center
-                                       justify-center gap-2
-                                       border border-white/15
-                                       px-6 py-3.5 rounded-xl
-                                       font-medium
-                                       hover:bg-white/5
-                                       hover:-translate-y-1
-                                       transition-all duration-300"
+                            whileHover={reduceMotion ? undefined : { y: -3 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                            className="inline-flex items-center justify-center
+                                    gap-2 px-6 py-3.5 rounded-xl
+                                    border border-line
+                                    text-primary hover:bg-surface-hover
+                                    font-medium text-sm sm:text-base
+                                    transition-colors duration-300
+                                    w-full sm:w-auto"
                         >
                             Get in touch
-                        </a>
+                        </motion.a>
+
+                        {/* View Resume Button */}
+                        <motion.button
+                            type="button"
+                            onClick={() => setIsResumeOpen(true)}
+                            whileHover={reduceMotion ? undefined : { y: -3 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                            className="inline-flex items-center justify-center
+                                    gap-2 px-6 py-3.5 rounded-xl
+                                    border border-accent/40
+                                    bg-accent-soft text-accent
+                                    hover:border-accent hover:bg-accent/10
+                                    font-medium text-sm sm:text-base
+                                    transition-colors duration-300
+                                    w-full sm:w-auto"
+                        >
+                            <FileText size={19} />
+                            View Resume
+                        </motion.button>
 
                     </div>
 
@@ -257,6 +283,10 @@ export default function Hero() {
 
             </div>
 
+            <ResumeModal
+                isOpen={isResumeOpen}
+                onClose={() => setIsResumeOpen(false)}
+            />
         </section>
     );
 }

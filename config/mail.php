@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+        /*
+    |--------------------------------------------------------------------------
+    | Portfolio Contact Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The email address that receives messages submitted through
+    | the portfolio contact form.
+    |
+    */
+
+    'contact_recipient' => env('CONTACT_RECIPIENT'),
+
 ];
