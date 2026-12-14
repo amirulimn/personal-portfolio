@@ -29,11 +29,10 @@
     <link rel="canonical" href="{{ url('/') }}">
 
 
-    <!-- Favicon -->
-    <link rel="icon"
-          type="image/svg+xml"
-          href="{{ asset('favicon.svg') }}">
-
+      <!-- Favicon -->
+      <link rel="icon"
+            type="image/svg+xml"
+            href="{{ asset('favicon.svg') }}">
 
     <!-- Open Graph Metadata -->
     <!-- LinkedIn, Facebook, WhatsApp, Telegram, Discord -->
