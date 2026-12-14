@@ -42,7 +42,6 @@ class StoreContactRequest extends FormRequest
                 'required',
                 'string',
                 'max:2000',
-                'website.max' => 'Invalid form submission.',
             ],
 
             'website' => [
@@ -63,6 +62,7 @@ class StoreContactRequest extends FormRequest
             'subject.in' => 'Please select a valid subject.',
             'message.required' => 'Please enter your message.',
             'message.max' => 'Your message must not exceed 2000 characters.',
+            'website.max' => 'Invalid form submission.',
         ];
     }
 }

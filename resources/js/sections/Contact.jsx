@@ -638,25 +638,22 @@ export default function Contact() {
                             className="space-y-6"
                         >
 
-                            {/* Honeypot Spam Protection */}
-                            <div
-                                aria-hidden="true"
-                                className="absolute left-[-9999px] w-px h-px overflow-hidden"
-                            >
-                                <label htmlFor="contact-website">
-                                    Leave this field empty
-                                </label>
+                        {/* Honeypot Spam Protection */}
+                        <div hidden aria-hidden="true">
+                            <label htmlFor="contact-hp">
+                                Leave this field empty
+                            </label>
 
-                                <input
-                                    id="contact-website"
-                                    type="text"
-                                    name="website"
-                                    value={formData.website}
-                                    onChange={handleChange}
-                                    tabIndex={-1}
-                                    autoComplete="off"
-                                />
-                            </div>
+                            <input
+                                id="contact-hp"
+                                type="text"
+                                name="website"
+                                value={formData.website}
+                                onChange={handleChange}
+                                tabIndex={-1}
+                                autoComplete="off"
+                            />
+                        </div>
 
                             {/* Name and Email */}
                             <div className="grid grid-cols-1
