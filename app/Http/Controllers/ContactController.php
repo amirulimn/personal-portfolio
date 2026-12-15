@@ -7,6 +7,7 @@ use App\Models\ContactMessage;
 use App\Mail\ContactMessageMail;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class ContactController extends Controller
@@ -28,15 +29,40 @@ class ContactController extends Controller
         // Send email notification
         try {
 
-            Mail::to(config('mail.contact_recipient'))
-                ->send(
-                    new ContactMessageMail($contactMessage)
+            $recipient = config('mail.contact_recipient');
+
+            Log::info('Contact email sending started', [
+                'message_id' => $contactMessage->id,
+                'recipient_configured' => !empty($recipient),
+                'mailer' => config('mail.default'),
+                'host' => config('mail.mailers.smtp.host'),
+                'port' => config('mail.mailers.smtp.port'),
+            ]);
+
+            // Validate recipient configuration
+            if (empty($recipient)) {
+                throw new \RuntimeException(
+                    'Contact email recipient is not configured.'
                 );
+            }
+
+            // Send email
+            Mail::to($recipient)->send(
+                new ContactMessageMail($contactMessage)
+            );
+
+            Log::info('Contact email send completed', [
+                'message_id' => $contactMessage->id,
+            ]);
 
         } catch (Throwable $exception) {
 
-            report($exception);
+            Log::error('Contact email failed', [
+                'message_id' => $contactMessage->id,
+                'error' => $exception->getMessage(),
+            ]);
 
+            report($exception);
         }
 
         return response()->json([
