@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 
 import {
@@ -8,19 +9,42 @@ import {
 
 export default function Preloader() {
 
-    const [isLoading, setIsLoading] = useState(true);
-
     const reduceMotion = useReducedMotion();
+
+    const [isLoading, setIsLoading] = useState(() => {
+
+        // Skip preloader on mobile devices
+        if (window.matchMedia('(max-width: 767px)').matches) {
+            return false;
+        }
+
+        // Only show once per browser session
+        try {
+            return sessionStorage.getItem('portfolio-loaded') !== 'true';
+        } catch {
+            return false;
+        }
+    });
 
     useEffect(() => {
 
+        if (!isLoading || reduceMotion) return;
+
         const timer = setTimeout(() => {
+
             setIsLoading(false);
-        }, reduceMotion ? 0 : 1200);
+
+            try {
+                sessionStorage.setItem('portfolio-loaded', 'true');
+            } catch {
+                // Storage may be unavailable
+            }
+
+        }, 400);
 
         return () => clearTimeout(timer);
 
-    }, [reduceMotion]);
+    }, [isLoading, reduceMotion]);
 
     return (
         <AnimatePresence>
@@ -32,30 +56,22 @@ export default function Preloader() {
                     initial={{ y: 0 }}
                     exit={{ y: '-100%' }}
                     transition={{
-                        duration: 0.7,
+                        duration: 0.3,
                         ease: [0.76, 0, 0.24, 1],
                     }}
                     className="
                         fixed inset-0 z-[200]
                         flex flex-col
                         items-center justify-center
-                        bg-page
+                        bg-page pointer-events-none
                     "
                 >
 
                     {/* Brand Logo */}
                     <motion.div
-                        initial={{
-                            opacity: 0,
-                            y: 15,
-                        }}
-                        animate={{
-                            opacity: 1,
-                            y: 0,
-                        }}
-                        transition={{
-                            duration: 0.5,
-                        }}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2 }}
                         className="
                             text-5xl sm:text-7xl
                             font-bold tracking-tighter
@@ -65,15 +81,11 @@ export default function Preloader() {
                         Meol<span className="text-accent">.</span>
                     </motion.div>
 
-
                     {/* Subtitle */}
                     <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{
-                            delay: 0.2,
-                            duration: 0.4,
-                        }}
+                        transition={{ duration: 0.2 }}
                         className="
                             mt-4
                             text-[10px] sm:text-xs
@@ -84,7 +96,6 @@ export default function Preloader() {
                     >
                         Personal Portfolio
                     </motion.p>
-
 
                     {/* Progress Bar */}
                     <div className="
@@ -100,7 +111,7 @@ export default function Preloader() {
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{
-                                duration: 1,
+                                duration: 0.4,
                                 ease: 'easeInOut',
                             }}
                             className="

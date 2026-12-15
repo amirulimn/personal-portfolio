@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 
-const resumeUrl = '.../documents/Amirul_Iman_Resume.pdf';
+const resumeUrl = '/documents/Amirul_Iman_Resume.pdf';
 
 
 export default function ResumeModal({ isOpen, onClose }) {
@@ -127,7 +127,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     }}
                     onClick={onClose}
                     className="fixed inset-0 z-[100]
-                               bg-black/70 backdrop-blur-md
+                               bg-black/50 dark:bg-black/70 backdrop-blur-md
                                flex items-center justify-center
                                p-3 sm:p-6 lg:p-10"
                 >
@@ -195,7 +195,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                                         id="resume-modal-title"
                                         className="text-lg sm:text-xl
                                                    font-semibold
-                                                   text-primary"
+                                                   text-[color:var(--foreground)]"
                                     >
 
                                         My Resume
@@ -203,7 +203,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                                     </h2>
 
                                     <p className="text-xs sm:text-sm
-                                                  text-secondary">
+                                                  text-[color:var(--secondary)]">
 
                                         Amirul Iman · Curriculum Vitae
 
@@ -224,8 +224,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                                            rounded-xl
                                            bg-surface-alt
                                            border border-line
-                                           text-secondary
-                                           hover:text-primary
+                                           text-[color:var(--secondary)]
+                                           hover:text-[color:var(--foreground)]
                                            hover:bg-surface-hover
                                            flex items-center
                                            justify-center
@@ -266,7 +266,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                                             sm:justify-between
                                             gap-3">
 
-                                <p className="text-xs text-muted
+                                <p className="text-xs text-[color:var(--muted)]
                                               text-center sm:text-left">
 
                                     PDF Document · Resume
@@ -287,9 +287,10 @@ export default function ResumeModal({ isOpen, onClose }) {
                                                    justify-center
                                                    gap-2 px-4 py-3
                                                    rounded-xl
+                                                   bg-surface-alt
                                                    border border-line
-                                                   text-secondary
-                                                   hover:text-primary
+                                                   text-[color:var(--secondary)]
+                                                   hover:text-[color:var(--foreground)]
                                                    hover:bg-surface-hover
                                                    text-sm font-medium
                                                    transition-colors"

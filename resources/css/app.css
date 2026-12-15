@@ -1,133 +1,55 @@
+
 @import "tailwindcss";
+
 @source "../js";
-/* Enable class-based dark mode */
+
+/* ==============================
+   TAILWIND CONFIGURATION
+============================== */
+
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tailwind theme tokens */
 @theme inline {
     --color-page: var(--background);
+
     --color-surface: var(--surface);
     --color-surface-hover: var(--surface-hover);
     --color-surface-alt: var(--surface-alt);
+
     --color-primary: var(--foreground);
     --color-secondary: var(--secondary);
     --color-muted: var(--muted);
+
     --color-line: var(--border);
+
     --color-accent: var(--accent);
     --color-accent-soft: var(--accent-soft);
+
+    --font-sans: 'Inter', Arial, sans-serif;
 }
 
-
-:root {
-    font-family: 'Inter', Arial, sans-serif;
-    color: #f4f4f5;
-    background-color: #09090b;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    min-width: 320px;
-}
-
-::selection {
-    background-color: #818cf8;
-    color: white;
-}
-
-/* Prevent fixed navbar from covering sections */
-section[id] {
-    scroll-margin-top: 90px;
-}
-
-/* Smooth scrolling for navigation */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Prevent horizontal page overflow */
-body {
-    overflow-x: clip;
-}
-
-/* Disable tap highlight on mobile */
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* Project Carousel */
-
-.swiper {
-    width: 100%;
-    min-width: 0;
-}
-
-.swiper-slide {
-    height: auto;
-    min-width: 0;
-}
-
-/* Smooth carousel height changes */
-
-.swiper-autoheight .swiper-wrapper {
-    transition-property: transform, height;
-}
-
-/* Project thumbnail scrollbar */
-
-#projects ::-webkit-scrollbar {
-    height: 5px;
-}
-
-#projects ::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-#projects ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
-    border-radius: 10px;
-}
-
-#projects ::-webkit-scrollbar-thumb:hover {
-    background: #818cf8;
-}
 
 /* ==============================
    LIGHT THEME
 ============================== */
 
 :root {
-
-    --background: #fafafa;
+    --background: #f8f9fc;
 
     --surface: #ffffff;
-
     --surface-hover: #f4f4f5;
-
-    --surface-alt: #f0f0f3;
+    --surface-alt: #f0f0f5;
 
     --foreground: #18181b;
-
-    --secondary: #52525b;
-
-    --muted: #71717a;
+    --secondary: #3f3f46;
+    --muted: #64646f;
 
     --border: #e4e4e7;
 
     --accent: #4f46e5;
-
     --accent-soft: #eef2ff;
 
     --scrollbar: #d4d4d8;
-
     --scrollbar-hover: #a1a1aa;
 
     color-scheme: light;
@@ -139,29 +61,22 @@ button {
 ============================== */
 
 :root.dark {
-
     --background: #09090b;
 
     --surface: #18181b;
-
     --surface-hover: #27272a;
-
     --surface-alt: #111113;
 
     --foreground: #f4f4f5;
-
     --secondary: #a1a1aa;
-
-    --muted: #85858f;
+    --muted: #a1a1aa;
 
     --border: #ffffff1a;
 
     --accent: #818cf8;
-
     --accent-soft: #6366f11a;
 
     --scrollbar: #3f3f46;
-
     --scrollbar-hover: #52525b;
 
     color-scheme: dark;
@@ -172,84 +87,78 @@ button {
    GLOBAL STYLING
 ============================== */
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+@layer base {
 
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--background);
+        color: var(--foreground);
+    }
 
+    body {
+        margin: 0;
+        min-width: 0;
 
-body {
+        min-height: 100vh;
+        min-height: 100dvh;
 
-    margin: 0;
+        overflow-x: clip;
 
-    min-width: 0;
+        font-family: 'Inter', Arial, sans-serif;
 
-    min-height: 100dvh;
+        background-color: var(--background);
+        color: var(--foreground);
 
-    overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
 
-    font-family: 'Inter', Arial, sans-serif;
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+    }
 
-    background-color: var(--background);
+    #root {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
 
-    color: var(--foreground);
+    section[id] {
+        scroll-margin-top: 90px;
+    }
 
-    -webkit-font-smoothing: antialiased;
+    img,
+    video,
+    canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
 
-    -moz-osx-font-smoothing: grayscale;
+    button {
+        cursor: pointer;
+    }
 
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-}
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
 
+    ::selection {
+        background-color: var(--accent);
+        color: #ffffff;
+    }
 
-#root {
-    width: 100%;
-    min-height: 100dvh;
-}
-
-
-section[id] {
-    scroll-margin-top: 90px;
-}
-
-
-img,
-video,
-canvas {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-
-button {
-    cursor: pointer;
-}
-
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-::selection {
-    background-color: var(--accent);
-    color: white;
-}
-
-
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+    }
 }
 
 
@@ -262,17 +171,14 @@ a {
     height: 5px;
 }
 
-
 ::-webkit-scrollbar-track {
     background: var(--background);
 }
-
 
 ::-webkit-scrollbar-thumb {
     background: var(--scrollbar);
     border-radius: 10px;
 }
-
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--scrollbar-hover);
@@ -280,7 +186,7 @@ a {
 
 
 /* ==============================
-   SWIPER
+   SWIPER CAROUSEL
 ============================== */
 
 .swiper {
@@ -288,25 +194,30 @@ a {
     min-width: 0;
 }
 
-
 .swiper-slide {
     height: auto;
     min-width: 0;
 }
 
-
 .swiper-autoheight .swiper-wrapper {
     transition-property: transform, height;
 }
-
 
 #projects ::-webkit-scrollbar {
     height: 5px;
 }
 
-
 #projects ::-webkit-scrollbar-track {
     background: transparent;
+}
+
+#projects ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 10px;
+}
+
+#projects ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
 }
 
 
@@ -325,13 +236,5 @@ a {
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-    }
-
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
     }
 }

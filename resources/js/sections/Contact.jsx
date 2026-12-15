@@ -40,14 +40,14 @@ const subjects = [
 const inputStyle = `
     w-full px-4 py-3.5
     rounded-xl
-    bg-zinc-950/60
-    border border-white/10
-    text-white text-sm
-    placeholder:text-zinc-600
+    bg-surface-alt
+    border border-line
+    text-[color:var(--foreground)] text-sm
+    placeholder:text-[color:var(--muted)]
     outline-none
-    focus:border-indigo-400
+    focus:border-accent
     focus:ring-2
-    focus:ring-indigo-400/10
+    focus:ring-accent/20
     transition-all duration-300
 `;
 
@@ -232,7 +232,7 @@ export default function Contact() {
                     className="mb-10 sm:mb-14"
                 >
 
-                    <p className="text-indigo-400 text-sm
+                    <p className="text-accent text-sm
                                   font-medium tracking-widest mb-4">
 
                         06 / CONTACT
@@ -241,14 +241,14 @@ export default function Contact() {
 
                     <h2 className="text-3xl sm:text-4xl
                                    lg:text-5xl font-bold
-                                   tracking-tight mb-4">
+                                   tracking-tight mb-4 text-[color:var(--foreground)]">
 
                         Let's build something together
-                        <span className="text-indigo-400">.</span>
+                        <span className="text-accent">.</span>
 
                     </h2>
 
-                    <p className="text-zinc-400
+                    <p className="text-[color:var(--secondary)]
                                   max-w-2xl leading-relaxed">
 
                         Have an opportunity, project idea or simply
@@ -299,16 +299,16 @@ export default function Contact() {
                                                      absolute inline-flex
                                                      h-full w-full
                                                      rounded-full
-                                                     bg-emerald-400
+                                                     bg-emerald-600 dark:bg-emerald-400
                                                      opacity-75" />
 
                                     <span className="relative inline-flex
                                                      rounded-full h-3 w-3
-                                                     bg-emerald-400" />
+                                                     bg-emerald-600 dark:bg-emerald-400" />
 
                                 </span>
 
-                                <span className="text-emerald-400
+                                <span className="text-emerald-700 dark:text-emerald-400
                                                  text-sm font-medium">
 
                                     Available for opportunities
@@ -317,13 +317,13 @@ export default function Contact() {
 
                             </div>
 
-                            <h3 className="text-xl font-semibold mb-3">
+                            <h3 className="text-xl font-semibold mb-3 text-[color:var(--foreground)]">
 
                                 Open to work
 
                             </h3>
 
-                            <p className="text-zinc-400 text-sm
+                            <p className="text-[color:var(--secondary)] text-sm
                                           leading-relaxed">
 
                                 Currently seeking opportunities where
@@ -338,22 +338,22 @@ export default function Contact() {
 
                         {/* Contact Details */}
                         <div className="rounded-2xl
-                                        border border-white/10
-                                        bg-zinc-900/60
+                                        border border-line
+                                        bg-surface
                                         p-5 sm:p-7">
 
                             <MessageSquare
                                 size={28}
-                                className="text-indigo-400 mb-5"
+                                className="text-accent mb-5"
                             />
 
-                            <h3 className="text-xl font-semibold mb-3">
+                            <h3 className="text-xl font-semibold mb-3 text-[color:var(--foreground)]">
 
                                 Get in touch
 
                             </h3>
 
-                            <p className="text-zinc-400 text-sm
+                            <p className="text-[color:var(--secondary)] text-sm
                                           leading-relaxed mb-7">
 
                                 Feel free to reach out through any
@@ -365,17 +365,17 @@ export default function Contact() {
                             {/* Email */}
                             <div className="flex items-center gap-3
                                             py-4 border-b
-                                            border-white/10">
+                                            border-line">
 
                                 <div className="w-11 h-11 shrink-0
                                                 rounded-xl
-                                                bg-indigo-500/10
+                                                bg-accent-soft
                                                 flex items-center
                                                 justify-center">
 
                                     <Mail
                                         size={21}
-                                        className="text-indigo-400"
+                                        className="text-accent"
                                     />
 
                                 </div>
@@ -383,15 +383,15 @@ export default function Contact() {
                                 <div className="flex-1 min-w-0">
 
                                     <p className="text-xs
-                                                  text-zinc-500 mb-1">
+                                                  text-[color:var(--muted)] mb-1">
                                         Email
                                     </p>
 
                                     <a
                                         href={`mailto:${contactInfo.email}`}
-                                        className="text-sm
+                                        className="text-sm text-[color:var(--foreground)]
                                                    break-all
-                                                   hover:text-indigo-400
+                                                   hover:text-accent
                                                    transition-colors"
                                     >
 
@@ -408,9 +408,9 @@ export default function Contact() {
                                     title={copied ? 'Copied!' : 'Copy email'}
                                     className="p-2 rounded-lg
                                                shrink-0
-                                               text-zinc-400
-                                               hover:bg-white/10
-                                               hover:text-white
+                                               text-[color:var(--secondary)]
+                                               hover:bg-surface-hover
+                                               hover:text-[color:var(--foreground)]
                                                transition-colors"
                                 >
 
@@ -418,7 +418,7 @@ export default function Contact() {
 
                                         <Check
                                             size={18}
-                                            className="text-emerald-400"
+                                            className="text-emerald-700 dark:text-emerald-400"
                                         />
 
                                     ) : (
@@ -435,17 +435,17 @@ export default function Contact() {
                             {/* Location */}
                             <div className="flex items-center gap-3
                                             py-4 border-b
-                                            border-white/10">
+                                            border-line">
 
                                 <div className="w-11 h-11 shrink-0
                                                 rounded-xl
-                                                bg-indigo-500/10
+                                                bg-accent-soft
                                                 flex items-center
                                                 justify-center">
 
                                     <MapPin
                                         size={21}
-                                        className="text-indigo-400"
+                                        className="text-accent"
                                     />
 
                                 </div>
@@ -453,11 +453,11 @@ export default function Contact() {
                                 <div>
 
                                     <p className="text-xs
-                                                  text-zinc-500 mb-1">
+                                                  text-[color:var(--muted)] mb-1">
                                         Location
                                     </p>
 
-                                    <p className="text-sm">
+                                    <p className="text-sm text-[color:var(--foreground)]">
                                         {contactInfo.location}
                                     </p>
 
@@ -472,13 +472,13 @@ export default function Contact() {
 
                                 <div className="w-11 h-11 shrink-0
                                                 rounded-xl
-                                                bg-indigo-500/10
+                                                bg-accent-soft
                                                 flex items-center
                                                 justify-center">
 
                                     <BriefcaseBusiness
                                         size={21}
-                                        className="text-indigo-400"
+                                        className="text-accent"
                                     />
 
                                 </div>
@@ -486,13 +486,13 @@ export default function Contact() {
                                 <div>
 
                                     <p className="text-xs
-                                                  text-zinc-500 mb-1">
+                                                  text-[color:var(--muted)] mb-1">
 
                                         Employment
 
                                     </p>
 
-                                    <p className="text-sm">
+                                    <p className="text-sm text-[color:var(--foreground)]">
 
                                         Full-time Opportunities
 
@@ -519,8 +519,8 @@ export default function Contact() {
                                            justify-between gap-2
                                            p-4 sm:p-5
                                            rounded-2xl
-                                           border border-white/10
-                                           bg-zinc-900/60
+                                           border border-line
+                                           bg-surface
                                            hover:border-[#0A66C2]/50
                                            hover:bg-[#0A66C2]/10
                                            transition-colors"
@@ -528,10 +528,10 @@ export default function Contact() {
 
                                 <FaLinkedin
                                     size={25}
-                                    className="text-[#0A66C2]"
+                                    className="text-[#0A66C2] dark:text-[#70B5F9]"
                                 />
 
-                                <span className="text-sm font-medium">
+                                <span className="text-sm font-medium text-[color:var(--foreground)]">
 
                                     LinkedIn
 
@@ -539,8 +539,8 @@ export default function Contact() {
 
                                 <ArrowUpRight
                                     size={15}
-                                    className="text-zinc-500
-                                               group-hover:text-white"
+                                    className="text-[color:var(--muted)]
+                                               group-hover:text-[color:var(--foreground)]"
                                 />
 
                             </motion.a>
@@ -557,16 +557,16 @@ export default function Contact() {
                                            justify-between gap-2
                                            p-4 sm:p-5
                                            rounded-2xl
-                                           border border-white/10
-                                           bg-zinc-900/60
-                                           hover:border-white/30
-                                           hover:bg-white/5
+                                           border border-line
+                                           bg-surface
+                                           hover:border-accent/40
+                                           hover:bg-surface-hover
                                            transition-colors"
                             >
 
-                                <FaGithub size={25} />
+                                <FaGithub size={25} className="text-[color:var(--foreground)]" />
 
-                                <span className="text-sm font-medium">
+                                <span className="text-sm font-medium text-[color:var(--foreground)]">
 
                                     GitHub
 
@@ -574,8 +574,8 @@ export default function Contact() {
 
                                 <ArrowUpRight
                                     size={15}
-                                    className="text-zinc-500
-                                               group-hover:text-white"
+                                    className="text-[color:var(--muted)]
+                                               group-hover:text-[color:var(--foreground)]"
                                 />
 
                             </motion.a>
@@ -599,32 +599,32 @@ export default function Contact() {
                         transition={{ duration: 0.5 }}
                         className="lg:col-span-3
                                    rounded-3xl
-                                   border border-white/10
-                                   bg-zinc-900/60
+                                   border border-line
+                                   bg-surface
                                    p-5 sm:p-8 lg:p-10"
                     >
 
                         <div className="w-12 h-12
                                         rounded-xl
-                                        bg-indigo-500/10
+                                        bg-accent-soft
                                         flex items-center
                                         justify-center mb-5">
 
                             <Send
                                 size={24}
-                                className="text-indigo-400"
+                                className="text-accent"
                             />
 
                         </div>
 
                         <h3 className="text-2xl sm:text-3xl
-                                       font-semibold mb-3">
+                                       font-semibold mb-3 text-[color:var(--foreground)]">
 
                             Send me a message
 
                         </h3>
 
-                        <p className="text-zinc-400 text-sm
+                        <p className="text-[color:var(--secondary)] text-sm
                                       leading-relaxed mb-8">
 
                             Fill in the form below and let's start
@@ -664,11 +664,11 @@ export default function Contact() {
                                     <label
                                         htmlFor="contact-name"
                                         className="block text-sm
-                                                   font-medium mb-2"
+                                                   font-medium mb-2 text-[color:var(--foreground)]"
                                     >
 
                                         Your Name
-                                        <span className="text-indigo-400 ml-1">
+                                        <span className="text-accent ml-1">
                                             *
                                         </span>
 
@@ -688,7 +688,7 @@ export default function Contact() {
                                     />
                                     {/* Validation Error */}
                                     {errors.name && (
-                                        <p className="mt-2 text-xs text-red-500">
+                                        <p className="mt-2 text-xs text-red-700 dark:text-red-400">
                                             {errors.name[0]}
                                         </p>
                                     )}
@@ -700,11 +700,11 @@ export default function Contact() {
                                     <label
                                         htmlFor="contact-email"
                                         className="block text-sm
-                                                   font-medium mb-2"
+                                                   font-medium mb-2 text-[color:var(--foreground)]"
                                     >
 
                                         Email Address
-                                        <span className="text-indigo-400 ml-1">
+                                        <span className="text-accent ml-1">
                                             *
                                         </span>
 
@@ -725,7 +725,7 @@ export default function Contact() {
 
                                     {/* Validation Error */}
                                     {errors.email && (
-                                    <p className="mt-2 text-xs text-red-500">
+                                    <p className="mt-2 text-xs text-red-700 dark:text-red-400">
                                         {errors.email[0]}
                                     </p>
                                 )}
@@ -740,11 +740,11 @@ export default function Contact() {
                                 <label
                                     htmlFor="contact-subject"
                                     className="block text-sm
-                                               font-medium mb-2"
+                                               font-medium mb-2 text-[color:var(--foreground)]"
                                 >
 
                                     Subject
-                                    <span className="text-indigo-400 ml-1">
+                                    <span className="text-accent ml-1">
                                         *
                                     </span>
 
@@ -770,7 +770,7 @@ export default function Contact() {
                                         <option
                                             key={subject}
                                             value={subject}
-                                            className="bg-zinc-900"
+                                            className="bg-surface text-[color:var(--foreground)]"
                                         >
 
                                             {subject}
@@ -783,7 +783,7 @@ export default function Contact() {
 
                                 {/* Validation Error */}
                                 {errors.subject && (
-                                    <p className="mt-2 text-xs text-red-500">
+                                    <p className="mt-2 text-xs text-red-700 dark:text-red-400">
                                         {errors.subject[0]}
                                     </p>
                                 )}
@@ -796,11 +796,11 @@ export default function Contact() {
                                 <label
                                     htmlFor="contact-message"
                                     className="block text-sm
-                                               font-medium mb-2"
+                                               font-medium mb-2 text-[color:var(--foreground)]"
                                 >
 
                                     Your Message
-                                    <span className="text-indigo-400 ml-1">
+                                    <span className="text-accent ml-1">
                                         *
                                     </span>
 
@@ -820,13 +820,13 @@ export default function Contact() {
                                 
                                 {/* Validation Error */}
                                 {errors.message && (
-                                <p className="mt-2 text-xs text-red-500">
+                                <p className="mt-2 text-xs text-red-700 dark:text-red-400">
                                     {errors.message[0]}
                                 </p>
                             )}
 
                                 <p className="text-right
-                                              text-xs text-zinc-500 mt-2">
+                                              text-xs text-[color:var(--muted)] mt-2">
 
                                     {formData.message.length} / 2000
 
@@ -860,8 +860,8 @@ export default function Contact() {
                                     justify-center gap-3
                                     px-6 py-4
                                     rounded-xl
-                                    bg-indigo-500
-                                    hover:bg-indigo-600
+                                    bg-indigo-600
+                                    hover:bg-indigo-700
                                     text-white font-semibold
                                     transition-colors
                                     disabled:opacity-60
@@ -917,10 +917,10 @@ export default function Contact() {
                                         text-sm rounded-xl p-4 border
 
                                         ${statusType === 'success'
-                                            ? 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20'
+                                            ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
                                             : statusType === 'error'
-                                                ? 'text-red-500 bg-red-500/10 border-red-500/20'
-                                                : 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20'
+                                                ? 'text-red-700 dark:text-red-400 bg-red-500/10 border-red-500/20'
+                                                : 'text-accent bg-accent-soft border-accent/20'
                                         }
                                     `}
                                 >
@@ -935,7 +935,7 @@ export default function Contact() {
 
                             )}
 
-                        <p className="text-center text-xs text-muted">
+                        <p className="text-center text-xs text-[color:var(--muted)]">
                             Your information will only be used to respond
                             to your inquiry.
                         </p>

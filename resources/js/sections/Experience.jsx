@@ -26,8 +26,8 @@ function DepartmentCard({ department, defaultOpen = false }) {
     const [isOpen, setIsOpen] = useState(defaultOpen);
 
     return (
-        <div className="rounded-xl border border-white/10
-                        bg-white/[0.02] overflow-hidden">
+        <div className="rounded-xl border border-line
+                        bg-surface-alt overflow-hidden">
 
             <button
                 type="button"
@@ -36,21 +36,21 @@ function DepartmentCard({ department, defaultOpen = false }) {
                 className="w-full flex items-center
                            justify-between gap-4
                            p-4 sm:p-5 text-left
-                           hover:bg-white/5
+                           hover:bg-surface-hover
                            transition-colors"
             >
 
                 <div>
 
-                    <h4 className="font-semibold text-sm sm:text-base">
+                    <h4 className="font-semibold text-[var(--foreground)] text-sm sm:text-base">
                         {department.name}
                     </h4>
 
-                    <p className="text-indigo-400 text-sm mt-1">
+                    <p className="text-[var(--accent)] text-sm mt-1">
                         {department.role}
                     </p>
 
-                    <p className="text-zinc-500 text-xs mt-2">
+                    <p className="text-[var(--muted)] text-xs mt-2">
                         {department.period}
                     </p>
 
@@ -58,7 +58,7 @@ function DepartmentCard({ department, defaultOpen = false }) {
 
                 <motion.div
                     animate={{ rotate: isOpen ? 180 : 0 }}
-                    className="shrink-0 text-zinc-400"
+                    className="shrink-0 text-[var(--secondary)]"
                 >
                     <ChevronDown size={20} />
                 </motion.div>
@@ -89,11 +89,11 @@ function DepartmentCard({ department, defaultOpen = false }) {
 
                                     <CheckCircle2
                                         size={16}
-                                        className="text-indigo-400
+                                        className="text-[var(--accent)]
                                                    shrink-0 mt-1"
                                     />
 
-                                    <p className="text-zinc-400
+                                    <p className="text-[var(--secondary)]
                                                   text-sm leading-relaxed">
                                         {item}
                                     </p>
@@ -137,7 +137,7 @@ export default function Experience() {
                     className="mb-10 sm:mb-14"
                 >
 
-                    <p className="text-indigo-400 text-sm
+                    <p className="text-[var(--accent)] text-sm
                                   font-medium tracking-widest mb-4">
                         03 / EXPERIENCE
                     </p>
@@ -147,11 +147,11 @@ export default function Experience() {
                                    tracking-tight mb-4">
 
                         My professional journey
-                        <span className="text-indigo-400">.</span>
+                        <span className="text-[var(--accent)]">.</span>
 
                     </h2>
 
-                    <p className="text-zinc-400 max-w-2xl
+                    <p className="text-[var(--secondary)] max-w-2xl
                                   leading-relaxed">
 
                         Experiences that have shaped my technical
@@ -170,8 +170,8 @@ export default function Experience() {
                     <div className="absolute left-4 sm:left-6
                                     top-5 bottom-5 w-px
                                     bg-gradient-to-b
-                                    from-indigo-400
-                                    via-indigo-500/30
+                                    from-accent
+                                    via-accent/30
                                     to-transparent" />
 
 
@@ -193,13 +193,13 @@ export default function Experience() {
                             <div className="absolute -left-10
                                             sm:-left-16 top-5
                                             w-8 h-8 sm:w-12 sm:h-12
-                                            rounded-xl bg-zinc-900
-                                            border border-indigo-400/40
+                                            rounded-xl bg-surface
+                                            border border-accent/40
                                             flex items-center justify-center">
 
                                 <BriefcaseBusiness
                                     size={20}
-                                    className="text-indigo-400"
+                                    className="text-[var(--accent)]"
                                 />
 
                             </div>
@@ -207,9 +207,9 @@ export default function Experience() {
 
                             {/* Main Experience Card */}
                             <div className="rounded-3xl
-                                            bg-zinc-900/60
-                                            border border-white/10
-                                            hover:border-indigo-400/30
+                                            bg-surface
+                                            border border-line
+                                            hover:border-accent/30
                                             transition-colors
                                             p-5 sm:p-8 lg:p-10">
 
@@ -220,14 +220,14 @@ export default function Experience() {
                                                 mb-6">
 
                                     <div className="w-16 h-16 sm:w-20 sm:h-20
-                                                    rounded-2xl bg-white/5
-                                                    border border-white/10
+                                                    rounded-2xl bg-surface-alt
+                                                    border border-line
                                                     flex items-center
                                                     justify-center shrink-0">
 
                                         <Building2
                                             size={32}
-                                            className="text-indigo-400"
+                                            className="text-[var(--accent)]"
                                         />
 
                                     </div>
@@ -239,8 +239,8 @@ export default function Experience() {
 
                                             <span className="px-3 py-1
                                                              rounded-full
-                                                             bg-indigo-500/10
-                                                             text-indigo-400
+                                                             bg-accent-soft
+                                                             text-[var(--accent)]
                                                              text-xs">
 
                                                 {experience.employmentType}
@@ -250,7 +250,7 @@ export default function Experience() {
                                         </div>
 
                                         <h3 className="text-xl sm:text-3xl
-                                                       font-bold mb-2">
+                                                       font-bold text-[var(--foreground)] mb-2">
 
                                             {experience.position}
 
@@ -261,8 +261,8 @@ export default function Experience() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center
-                                                       gap-2 text-indigo-400
-                                                       hover:text-indigo-300
+                                                       gap-2 text-[var(--accent)]
+                                                       hover:underline
                                                        transition-colors"
                                         >
 
@@ -280,7 +280,7 @@ export default function Experience() {
                                 {/* Employment Details */}
                                 <div className="flex flex-wrap gap-x-6
                                                 gap-y-3 text-sm
-                                                text-zinc-400 mb-6">
+                                                text-[var(--secondary)] mb-6">
 
                                     <div className="flex items-center gap-2">
                                         <CalendarDays size={16} />
@@ -300,7 +300,7 @@ export default function Experience() {
                                 </div>
 
 
-                                <p className="text-zinc-400
+                                <p className="text-[var(--secondary)]
                                               leading-relaxed mb-8">
 
                                     {experience.description}
@@ -311,7 +311,7 @@ export default function Experience() {
                                 {/* Departments */}
                                 <h4 className="text-xs uppercase
                                                tracking-widest
-                                               text-zinc-500
+                                               text-[var(--muted)]
                                                font-semibold mb-4">
 
                                     Roles & Responsibilities
@@ -339,7 +339,7 @@ export default function Experience() {
                                     <h4 className="flex items-center gap-2
                                                    text-xs uppercase
                                                    tracking-widest
-                                                   text-zinc-500
+                                                   text-[var(--muted)]
                                                    font-semibold mb-4">
 
                                         <Layers size={16} />
@@ -355,9 +355,9 @@ export default function Experience() {
                                                 key={system}
                                                 className="px-3 py-2
                                                            rounded-lg
-                                                           bg-indigo-500/5
-                                                           border border-indigo-500/20
-                                                           text-indigo-300 text-sm"
+                                                           bg-accent-soft
+                                                           border border-accent/20
+                                                           text-[var(--accent)] text-sm"
                                             >
                                                 {system}
                                             </span>
@@ -370,11 +370,11 @@ export default function Experience() {
 
 
                                 {/* Skills */}
-                                <div className="pt-6 border-t border-white/10">
+                                <div className="pt-6 border-t border-line">
 
                                     <h4 className="text-xs uppercase
                                                    tracking-widest
-                                                   text-zinc-500
+                                                   text-[var(--muted)]
                                                    font-semibold mb-4">
 
                                         Skills & Technologies
@@ -389,11 +389,11 @@ export default function Experience() {
                                                 key={skill}
                                                 className="px-3 py-1.5
                                                            rounded-lg
-                                                           bg-white/5
-                                                           border border-white/10
-                                                           text-zinc-300
+                                                           bg-surface-alt
+                                                           border border-line
+                                                           text-[var(--secondary)]
                                                            text-xs sm:text-sm
-                                                           hover:border-indigo-400/40
+                                                           hover:border-accent/40
                                                            transition-colors"
                                             >
 

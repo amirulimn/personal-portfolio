@@ -26,7 +26,7 @@ function ProjectImage({ src, alt, className = '' }) {
             <div
                 className={`flex flex-col items-center
                             justify-center gap-3
-                            bg-zinc-950 text-zinc-600
+                            bg-surface-alt text-[var(--muted)]
                             ${className}`}
             >
                 <ImageIcon size={36} />
@@ -117,9 +117,9 @@ export default function ProjectCard({ project }) {
         <>
             <article
                 className="rounded-3xl overflow-hidden
-                           border border-white/10
-                           bg-zinc-900/60
-                           hover:border-indigo-400/30
+                           border border-line
+                           bg-surface
+                           hover:border-accent/30
                            transition-colors duration-300"
             >
 
@@ -128,16 +128,16 @@ export default function ProjectCard({ project }) {
                     {/* Project Gallery */}
                     <div
                         className="min-w-0 p-4 sm:p-6
-                                   bg-zinc-950/50
+                                   bg-surface-alt
                                    border-b lg:border-b-0
-                                   lg:border-r border-white/10"
+                                   lg:border-r border-line"
                     >
 
                         {/* Browser Window */}
                         <div
                             className="rounded-xl overflow-hidden
-                                       border border-white/10
-                                       bg-zinc-950"
+                                       border border-line
+                                       bg-surface-alt"
                         >
 
                             {/* Browser Header */}
@@ -145,7 +145,7 @@ export default function ProjectCard({ project }) {
                                 className="flex items-center
                                            justify-between gap-3
                                            px-4 py-3
-                                           border-b border-white/10"
+                                           border-b border-line"
                             >
 
                                 <div className="flex gap-1.5 shrink-0">
@@ -159,7 +159,7 @@ export default function ProjectCard({ project }) {
                                 </div>
 
                                 <span
-                                    className="text-xs text-zinc-500
+                                    className="text-xs text-[var(--muted)]
                                                truncate"
                                 >
                                     {currentImage?.caption || 'Project Preview'}
@@ -170,8 +170,8 @@ export default function ProjectCard({ project }) {
                                     onClick={() => setIsFullscreen(true)}
                                     disabled={!currentImage}
                                     aria-label="Enlarge screenshot"
-                                    className="text-zinc-400
-                                               hover:text-white
+                                    className="text-[var(--secondary)]
+                                               hover:text-[var(--foreground)]
                                                transition-colors"
                                 >
                                     <Maximize2 size={16} />
@@ -184,7 +184,7 @@ export default function ProjectCard({ project }) {
                             <div
                                 className="relative aspect-video
                                            overflow-hidden
-                                           bg-zinc-950 group"
+                                           bg-surface-alt group"
                             >
 
                                 <AnimatePresence mode="wait">
@@ -223,9 +223,9 @@ export default function ProjectCard({ project }) {
                                             className="absolute left-3
                                                        top-1/2 -translate-y-1/2
                                                        p-2 rounded-full
-                                                       bg-black/70
+                                                       bg-black/70 text-white
                                                        border border-white/10
-                                                       hover:bg-indigo-500
+                                                       hover:bg-indigo-600
                                                        transition-colors"
                                         >
                                             <ChevronLeft size={20} />
@@ -238,9 +238,9 @@ export default function ProjectCard({ project }) {
                                             className="absolute right-3
                                                        top-1/2 -translate-y-1/2
                                                        p-2 rounded-full
-                                                       bg-black/70
+                                                       bg-black/70 text-white
                                                        border border-white/10
-                                                       hover:bg-indigo-500
+                                                       hover:bg-indigo-600
                                                        transition-colors"
                                         >
                                             <ChevronRight size={20} />
@@ -254,7 +254,7 @@ export default function ProjectCard({ project }) {
                                     <div
                                         className="absolute bottom-3 right-3
                                                    px-3 py-1.5
-                                                   bg-black/70
+                                                   bg-black/70 text-white
                                                    rounded-full
                                                    text-xs text-white"
                                     >
@@ -287,8 +287,8 @@ export default function ProjectCard({ project }) {
                                         border-2 transition-all
 
                                         ${activeImage === index
-                                            ? 'border-indigo-400'
-                                            : 'border-white/10 opacity-60 hover:opacity-100'
+                                            ? 'border-accent'
+                                            : 'border-line opacity-60 hover:opacity-100'
                                         }
                                     `}
                                 >
@@ -306,7 +306,7 @@ export default function ProjectCard({ project }) {
 
                         </div>
 
-                        <p className="text-xs text-zinc-500 mt-2">
+                        <p className="text-xs text-[var(--muted)] mt-2">
                             Select a thumbnail to explore the project.
                         </p>
 
@@ -325,9 +325,9 @@ export default function ProjectCard({ project }) {
                             <span
                                 className="px-3 py-1.5
                                            rounded-full text-xs
-                                           bg-indigo-500/10
-                                           border border-indigo-500/20
-                                           text-indigo-400"
+                                           bg-accent-soft
+                                           border border-accent/20
+                                           text-[var(--accent)]"
                             >
                                 {project.category}
                             </span>
@@ -335,8 +335,8 @@ export default function ProjectCard({ project }) {
                             <span
                                 className="px-3 py-1.5
                                            rounded-full text-xs
-                                           bg-white/5
-                                           text-zinc-400"
+                                           bg-surface-alt
+                                           text-[var(--secondary)]"
                             >
                                 {project.year}
                             </span>
@@ -344,7 +344,7 @@ export default function ProjectCard({ project }) {
                             {project.featured && (
                                 <span
                                     className="flex items-center gap-1.5
-                                               text-xs text-amber-400"
+                                               text-xs text-amber-700 dark:text-amber-400"
                                 >
                                     <Star size={13} fill="currentColor" />
                                     Featured
@@ -362,14 +362,14 @@ export default function ProjectCard({ project }) {
                             {project.title}
                         </h3>
 
-                        <p className="text-indigo-400 text-sm mb-5">
+                        <p className="text-[var(--accent)] text-sm mb-5">
                             {project.subtitle}
                         </p>
 
 
                         {/* Description */}
                         <p
-                            className="text-zinc-400
+                            className="text-[var(--secondary)]
                                        text-sm sm:text-base
                                        leading-relaxed mb-6"
                         >
@@ -385,7 +385,7 @@ export default function ProjectCard({ project }) {
                                     className="text-xs uppercase
                                                tracking-widest
                                                font-semibold
-                                               text-zinc-500 mb-4"
+                                               text-[var(--muted)] mb-4"
                                 >
                                     Project Highlights
                                 </h4>
@@ -401,13 +401,13 @@ export default function ProjectCard({ project }) {
 
                                             <CheckCircle2
                                                 size={16}
-                                                className="text-indigo-400
+                                                className="text-[var(--accent)]
                                                            shrink-0 mt-0.5"
                                             />
 
                                             <span
                                                 className="text-sm
-                                                           text-zinc-300"
+                                                           text-[var(--secondary)]"
                                             >
                                                 {highlight}
                                             </span>
@@ -430,7 +430,7 @@ export default function ProjectCard({ project }) {
                                     className="text-xs uppercase
                                                tracking-widest
                                                font-semibold
-                                               text-zinc-500 mb-4"
+                                               text-[var(--muted)] mb-4"
                                 >
                                     Technologies Used
                                 </h4>
@@ -444,11 +444,11 @@ export default function ProjectCard({ project }) {
                                             className="px-3 py-1.5
                                                        text-xs sm:text-sm
                                                        rounded-lg
-                                                       bg-white/5
-                                                       border border-white/10
-                                                       text-zinc-300
-                                                       hover:border-indigo-400/40
-                                                       hover:text-indigo-400
+                                                       bg-surface-alt
+                                                       border border-line
+                                                       text-[var(--secondary)]
+                                                       hover:border-accent/40
+                                                       hover:text-[var(--accent)]
                                                        transition-colors"
                                         >
                                             {technology}
@@ -467,7 +467,7 @@ export default function ProjectCard({ project }) {
 
                             <div
                                 className="flex flex-wrap gap-3
-                                           pt-5 border-t border-white/10"
+                                           pt-5 border-t border-line"
                             >
 
                                 {project.github && (
@@ -479,8 +479,8 @@ export default function ProjectCard({ project }) {
                                         className="inline-flex items-center
                                                    gap-2 px-5 py-3
                                                    rounded-xl
-                                                   border border-white/10
-                                                   hover:bg-white/5
+                                                   border border-line
+                                                   hover:bg-surface-alt
                                                    transition-colors
                                                    text-sm font-medium"
                                     >
@@ -500,7 +500,7 @@ export default function ProjectCard({ project }) {
                                         className="inline-flex items-center
                                                    gap-2 px-5 py-3
                                                    rounded-xl
-                                                   bg-indigo-500
+                                                   bg-indigo-600
                                                    hover:bg-indigo-600
                                                    text-white
                                                    transition-colors
@@ -537,7 +537,7 @@ export default function ProjectCard({ project }) {
                         aria-modal="true"
                         aria-label="Project screenshot gallery"
                         className="fixed inset-0 z-[100]
-                                   bg-black/95 backdrop-blur-xl
+                                   bg-black/95 text-white backdrop-blur-xl
                                    flex items-center justify-center
                                    p-4 sm:p-10"
                         onClick={() => setIsFullscreen(false)}
@@ -580,7 +580,7 @@ export default function ProjectCard({ project }) {
                                                    top-1/2 -translate-y-1/2
                                                    p-3 rounded-full
                                                    bg-black/70
-                                                   hover:bg-indigo-500
+                                                   hover:bg-indigo-600
                                                    transition-colors"
                                     >
                                         <ChevronLeft size={24} />
@@ -594,7 +594,7 @@ export default function ProjectCard({ project }) {
                                                    top-1/2 -translate-y-1/2
                                                    p-3 rounded-full
                                                    bg-black/70
-                                                   hover:bg-indigo-500
+                                                   hover:bg-indigo-600
                                                    transition-colors"
                                     >
                                         <ChevronRight size={24} />
@@ -606,7 +606,7 @@ export default function ProjectCard({ project }) {
 
                                 {currentImage.caption}
 
-                                <span className="ml-3 text-zinc-600">
+                                <span className="ml-3 text-zinc-400">
                                     {activeImage + 1} / {images.length}
                                 </span>
 

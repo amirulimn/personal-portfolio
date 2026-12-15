@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 import { motion, useReducedMotion } from 'motion/react';
 
@@ -15,24 +16,30 @@ import {
 const awardStyles = {
     gold: {
         color: '#FBBF24',
+        lightColor: '#B45309',
         icon: Trophy,
     },
     silver: {
         color: '#CBD5E1',
+        lightColor: '#64748B',
         icon: Medal,
     },
     bronze: {
         color: '#CD7F32',
+        lightColor: '#A16207',
         icon: Medal,
     },
     international: {
         color: '#818CF8',
+        lightColor: '#4F46E5',
         icon: Globe2,
     },
 };
 
 
 export default function TimelineCard({ achievement }) {
+
+    const { isDark } = useTheme();
 
     const [imageFailed, setImageFailed] = useState(false);
 
@@ -42,6 +49,10 @@ export default function TimelineCard({ achievement }) {
         || awardStyles.international;
 
     const Icon = style.icon;
+
+    const awardColor = isDark
+        ? style.color
+        : style.lightColor;
 
 
     return (
@@ -59,13 +70,14 @@ export default function TimelineCard({ achievement }) {
             {/* Timeline Marker */}
             <div
                 style={{
-                    color: style.color,
-                    borderColor: `${style.color}60`,
+                    color: awardColor,
+                    borderColor: `${awardColor}60`,
                 }}
                 className="absolute -left-10 sm:-left-16
                            top-6 w-8 h-8 sm:w-12 sm:h-12
-                           rounded-xl bg-zinc-900 border
-                           flex items-center justify-center"
+                           rounded-xl bg-surface border
+                           flex items-center justify-center
+                           transition-colors duration-300"
             >
 
                 <Icon size={20} />
@@ -76,9 +88,9 @@ export default function TimelineCard({ achievement }) {
             {/* Achievement Card */}
             <div
                 className="group rounded-2xl overflow-hidden
-                           border border-white/10
-                           bg-zinc-900/60
-                           hover:border-white/20
+                           border border-line
+                           bg-surface
+                           hover:border-accent/30
                            transition-colors duration-300"
             >
 
@@ -94,14 +106,15 @@ export default function TimelineCard({ achievement }) {
                             {/* Award Type */}
                             <span
                                 style={{
-                                    color: style.color,
-                                    backgroundColor: `${style.color}12`,
-                                    borderColor: `${style.color}30`,
+                                    color: awardColor,
+                                    backgroundColor: `${awardColor}12`,
+                                    borderColor: `${awardColor}30`,
                                 }}
                                 className="inline-flex items-center
                                            gap-2 px-3 py-1.5
                                            rounded-full border
-                                           text-xs font-medium"
+                                           text-xs font-medium
+                                           transition-colors duration-300"
                             >
 
                                 <Icon size={14} />
@@ -113,7 +126,7 @@ export default function TimelineCard({ achievement }) {
                             {/* Year */}
                             <span className="flex items-center
                                              gap-1.5 text-xs
-                                             text-zinc-500">
+                                             text-[color:var(--muted)]">
 
                                 <CalendarDays size={14} />
 
@@ -126,15 +139,17 @@ export default function TimelineCard({ achievement }) {
 
                         {/* Title */}
                         <h3 className="text-xl sm:text-2xl
-                                       font-bold leading-snug mb-3">
+                                       font-bold leading-snug mb-3
+                                       text-[color:var(--foreground)]">
 
                             {achievement.title}
 
                         </h3>
 
 
-                        <p className="text-indigo-400
-                                      text-sm mb-4">
+                        {/* Organisation */}
+                        <p className="text-accent
+                                      text-sm font-medium mb-4">
 
                             {achievement.organisation}
 
@@ -145,15 +160,20 @@ export default function TimelineCard({ achievement }) {
                         {achievement.project && (
 
                             <div className="mb-4 p-3 rounded-lg
-                                            bg-white/5
-                                            border border-white/10">
+                                            bg-surface-alt
+                                            border border-line
+                                            transition-colors duration-300">
 
-                                <p className="text-xs text-zinc-500 mb-1">
+                                <p className="text-xs
+                                              text-[color:var(--muted)]
+                                              mb-1">
+
                                     Associated Project
+
                                 </p>
 
                                 <p className="text-sm font-medium
-                                              text-zinc-200">
+                                              text-[color:var(--foreground)]">
 
                                     {achievement.project}
 
@@ -164,8 +184,10 @@ export default function TimelineCard({ achievement }) {
                         )}
 
 
-                        <p className="text-zinc-400 text-sm
-                                      sm:text-base leading-relaxed">
+                        {/* Description */}
+                        <p className="text-[color:var(--secondary)]
+                                      text-sm sm:text-base
+                                      leading-relaxed">
 
                             {achievement.description}
 
@@ -181,8 +203,10 @@ export default function TimelineCard({ achievement }) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center
                                            gap-2 mt-5 text-sm
-                                           text-indigo-400
-                                           hover:text-indigo-300"
+                                           font-medium text-accent
+                                           hover:underline
+                                           underline-offset-4
+                                           transition-colors"
                             >
 
                                 View Certificate
@@ -200,7 +224,7 @@ export default function TimelineCard({ achievement }) {
                     <div className="relative min-h-56
                                     lg:min-h-full
                                     overflow-hidden
-                                    bg-zinc-950">
+                                    bg-surface-alt">
 
                         {!imageFailed && achievement.image ? (
 
@@ -212,7 +236,7 @@ export default function TimelineCard({ achievement }) {
                                 className="absolute inset-0
                                            w-full h-full
                                            object-cover
-                                           group-hover:scale-105
+                                           motion-safe:group-hover:scale-105
                                            transition-transform
                                            duration-700"
                             />
@@ -222,7 +246,8 @@ export default function TimelineCard({ achievement }) {
                             <div className="absolute inset-0
                                             flex flex-col
                                             items-center justify-center
-                                            gap-3 text-zinc-600">
+                                            gap-3
+                                            text-[color:var(--muted)]">
 
                                 <ImageIcon size={36} />
 
@@ -233,12 +258,6 @@ export default function TimelineCard({ achievement }) {
                             </div>
 
                         )}
-
-                        <div className="absolute inset-0
-                                        bg-gradient-to-t
-                                        from-black/60
-                                        to-transparent
-                                        pointer-events-none" />
 
                     </div>
 

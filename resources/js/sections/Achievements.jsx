@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 import {
     motion,
@@ -31,29 +32,35 @@ const statistics = [
         type: 'gold',
         icon: Trophy,
         color: '#FBBF24',
+        lightColor: '#B45309',
     },
     {
         label: 'Silver Medals',
         type: 'silver',
         icon: Medal,
         color: '#CBD5E1',
+        lightColor: '#64748B',
     },
     {
         label: 'Bronze Medals',
         type: 'bronze',
         icon: Medal,
         color: '#CD7F32',
+        lightColor: '#A16207',
     },
     {
         label: 'International Exchange',
         type: 'international',
         icon: Globe2,
         color: '#818CF8',
+        lightColor: '#4F46E5',
     },
 ];
 
 
 export default function Achievements() {
+
+    const { isDark } = useTheme();
 
     const [activeCategory, setActiveCategory] = useState('All');
 
@@ -87,7 +94,7 @@ export default function Achievements() {
                     className="mb-10 sm:mb-14"
                 >
 
-                    <p className="text-indigo-400 text-sm
+                    <p className="text-accent text-sm
                                   font-medium tracking-widest mb-4">
 
                         04 / ACHIEVEMENTS & ACTIVITIES
@@ -96,15 +103,16 @@ export default function Achievements() {
 
                     <h2 className="text-3xl sm:text-4xl
                                    lg:text-5xl font-bold
+                                   text-[color:var(--foreground)]
                                    tracking-tight mb-4">
 
                         Milestones worth remembering
-                        <span className="text-indigo-400">.</span>
+                        <span className="text-accent">.</span>
 
                     </h2>
 
-                    <p className="text-zinc-400 max-w-2xl
-                                  leading-relaxed">
+                    <p className="text-[color:var(--secondary)]
+                                  max-w-2xl leading-relaxed">
 
                         A collection of academic achievements,
                         innovation awards and meaningful experiences
@@ -124,6 +132,10 @@ export default function Achievements() {
                     {statistics.map((stat, index) => {
 
                         const Icon = stat.icon;
+
+                        const statColor = isDark
+                            ? stat.color
+                            : stat.lightColor;
 
                         const count = achievements.filter(
                             (achievement) => achievement.type === stat.type
@@ -147,17 +159,18 @@ export default function Achievements() {
                                     y: -5
                                 }}
                                 className="rounded-2xl
-                                           bg-zinc-900/60
-                                           border border-white/10
-                                           hover:border-white/20
+                                           bg-surface
+                                           border border-line
+                                           hover:border-accent/40
+                                           hover:bg-surface-hover
                                            p-5 sm:p-7
-                                           transition-colors"
+                                           transition-colors duration-300"
                             >
 
                                 <div
                                     style={{
-                                        color: stat.color,
-                                        backgroundColor: `${stat.color}15`,
+                                        color: statColor,
+                                        backgroundColor: `${statColor}15`,
                                     }}
                                     className="w-12 h-12
                                                rounded-xl
@@ -170,7 +183,7 @@ export default function Achievements() {
                                 </div>
 
                                 <h3
-                                    style={{ color: stat.color }}
+                                    style={{ color: statColor }}
                                     className="text-3xl sm:text-4xl
                                                font-bold mb-2"
                                 >
@@ -179,7 +192,7 @@ export default function Achievements() {
 
                                 </h3>
 
-                                <p className="text-zinc-400
+                                <p className="text-[color:var(--secondary)]
                                               text-xs sm:text-sm">
 
                                     {stat.label}
@@ -212,8 +225,8 @@ export default function Achievements() {
                                 transition-all duration-300
 
                                 ${activeCategory === category
-                                    ? 'bg-indigo-500 text-white border-indigo-500'
-                                    : 'bg-white/5 text-zinc-400 border-white/10 hover:border-indigo-400/40 hover:text-white'
+                                    ? 'bg-indigo-600 text-white border-indigo-600'
+                                    : 'bg-surface-alt text-[color:var(--secondary)] border-line hover:border-accent/40 hover:text-accent hover:bg-surface-hover'
                                 }
                             `}
                         >
@@ -234,8 +247,9 @@ export default function Achievements() {
                     <div className="absolute left-4 sm:left-6
                                     top-5 bottom-5 w-px
                                     bg-gradient-to-b
-                                    from-amber-400
-                                    via-indigo-500/40
+                                    from-amber-600
+                                    dark:from-amber-400
+                                    via-accent/40
                                     to-transparent" />
 
 

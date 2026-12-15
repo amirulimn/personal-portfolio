@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 import {
     motion,
@@ -44,18 +45,21 @@ const socialLinks = [
         icon: FaGithub,
         href: 'https://github.com/amirulimn',
         color: '#FFFFFF',
+        lightColor: '#18181B',
     },
     {
         name: 'LinkedIn',
         icon: FaLinkedin,
         href: 'https://www.linkedin.com/in/amirulimn/',
-        color: '#0A66C2',
+        color: '#70B5F9',
+        lightColor: '#0A66C2',
     },
     {
         name: 'Email',
         icon: Mail,
-        href: 'mailto:amiruliman7474@gmail.com',
+        href: 'https://mail.google.com/mail/?view=cm&fs=1&to=amiruliman7474@gmail.com',
         color: '#818CF8',
+        lightColor: '#4F46E5',
     },
 ];
 
@@ -85,6 +89,8 @@ const technologies = [
 
 
 export default function Footer() {
+
+    const { isDark } = useTheme();
 
     const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -132,8 +138,8 @@ export default function Footer() {
     return (
         <>
             <footer
-                className="relative border-t border-white/10
-                           bg-zinc-950/50 overflow-hidden"
+                className="relative border-t border-line
+                           bg-surface-alt overflow-hidden"
             >
 
                 {/* Decorative Background Glow */}
@@ -167,24 +173,24 @@ export default function Footer() {
                                 href="#home"
                                 className="inline-block
                                            text-3xl font-bold
-                                           tracking-tight mb-4"
+                                           tracking-tight mb-4 text-[color:var(--foreground)]"
                             >
 
                                 Meol
-                                <span className="text-indigo-400">
+                                <span className="text-accent">
                                     .
                                 </span>
 
                             </a>
 
                             <h3 className="text-sm font-medium
-                                           text-zinc-300 mb-3">
+                                           text-[color:var(--foreground)] mb-3">
 
                                 Computer Science (Artificial Intelligence) Graduate
 
                             </h3>
 
-                            <p className="text-zinc-500 text-sm
+                            <p className="text-[color:var(--muted)] text-sm
                                           leading-relaxed
                                           max-w-sm mb-5">
 
@@ -198,11 +204,11 @@ export default function Footer() {
 
                             {/* Location */}
                             <div className="flex items-center gap-2
-                                            text-zinc-500 text-sm mb-5">
+                                            text-[color:var(--muted)] text-sm mb-5">
 
                                 <MapPin
                                     size={16}
-                                    className="text-indigo-400"
+                                    className="text-accent"
                                 />
 
                                 Seri Kembangan, Selangor
@@ -225,18 +231,18 @@ export default function Footer() {
                                                      absolute inline-flex
                                                      h-full w-full
                                                      rounded-full
-                                                     bg-emerald-400
+                                                     bg-emerald-600 dark:bg-emerald-400
                                                      opacity-75" />
 
                                     <span className="relative inline-flex
                                                      rounded-full
                                                      h-2 w-2
-                                                     bg-emerald-400" />
+                                                     bg-emerald-600 dark:bg-emerald-400" />
 
                                 </span>
 
                                 <span className="text-xs
-                                                 text-emerald-400">
+                                                 text-emerald-700 dark:text-emerald-400">
 
                                     Available for opportunities
 
@@ -281,17 +287,17 @@ export default function Footer() {
                                                        flex items-center
                                                        justify-center
                                                        rounded-xl
-                                                       bg-white/5
-                                                       border border-white/10
-                                                       hover:bg-white/10
-                                                       hover:border-indigo-400/40
+                                                       bg-surface
+                                                       border border-line
+                                                       hover:bg-surface-hover
+                                                       hover:border-accent/40
                                                        transition-colors"
                                         >
 
                                             <Icon
                                                 size={20}
                                                 style={{
-                                                    color: social.color
+                                                    color: isDark ? social.color : social.lightColor
                                                 }}
                                             />
 
@@ -311,7 +317,7 @@ export default function Footer() {
 
                             <h3 className="text-xs font-semibold
                                            uppercase tracking-widest
-                                           text-zinc-500 mb-6">
+                                           text-[color:var(--muted)] mb-6">
 
                                 Quick Links
 
@@ -331,8 +337,8 @@ export default function Footer() {
                                         href={link.href}
                                         className="group inline-flex
                                                    items-center gap-2
-                                                   text-sm text-zinc-400
-                                                   hover:text-indigo-400
+                                                   text-sm text-[color:var(--secondary)]
+                                                   hover:text-accent
                                                    transition-colors"
                                     >
 
@@ -359,7 +365,7 @@ export default function Footer() {
 
 
                     {/* Bottom Footer */}
-                    <div className="border-t border-white/10
+                    <div className="border-t border-line
                                     py-6
                                     flex flex-col
                                     sm:flex-row
@@ -368,7 +374,7 @@ export default function Footer() {
                                     gap-4">
 
                         <p className="text-xs sm:text-sm
-                                      text-zinc-500
+                                      text-[color:var(--muted)]
                                       text-center sm:text-left">
 
                             © {currentYear} Amirul Iman.
@@ -380,19 +386,11 @@ export default function Footer() {
                                       justify-center gap-1.5
                                       flex-wrap
                                       text-xs sm:text-sm
-                                      text-zinc-500">
+                                      text-[color:var(--muted)]">
 
-                            Designed & developed with
+                            Designed & developed by
 
-                            <Heart
-                                size={14}
-                                className="text-indigo-400"
-                                fill="currentColor"
-                            />
-
-                            by
-
-                            <span className="text-zinc-300
+                            <span className="text-[color:var(--foreground)]
                                              font-medium">
 
                                 Amirul Iman
@@ -452,8 +450,8 @@ export default function Footer() {
                                    w-11 h-11
                                    sm:w-12 sm:h-12
                                    rounded-xl
-                                   bg-indigo-500
-                                   hover:bg-indigo-600
+                                   bg-indigo-600
+                                   hover:bg-indigo-700
                                    text-white
                                    border border-indigo-400/30
                                    shadow-lg shadow-indigo-500/20

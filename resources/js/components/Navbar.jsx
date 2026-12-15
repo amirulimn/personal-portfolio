@@ -45,7 +45,7 @@ export default function Navbar() {
     return (
         <header
             className="fixed top-0 left-0 w-full z-50
-                       bg-page/80 backdrop-blur-xl
+                       bg-page/90 backdrop-blur-xl
                        border-b border-line
                        transition-colors duration-300"
         >
@@ -63,7 +63,7 @@ export default function Navbar() {
                     href="#home"
                     onClick={() => setIsOpen(false)}
                     className="text-xl font-bold
-                               tracking-tight text-primary"
+                               tracking-tight text-[color:var(--foreground)]"
                 >
 
                     Meol<span className="text-accent">.</span>
@@ -95,7 +95,7 @@ export default function Navbar() {
 
                                     ${isActive
                                         ? 'text-accent'
-                                        : 'text-secondary hover:text-accent'
+                                        : 'text-[color:var(--secondary)] hover:text-accent'
                                     }
                                 `}
                             >
@@ -142,8 +142,8 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="GitHub"
-                        className="text-secondary
-                                   hover:text-primary
+                        className="text-[color:var(--foreground)]
+                                   hover:text-accent
                                    transition-colors"
                     >
 
@@ -156,8 +156,8 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="LinkedIn"
-                        className="text-secondary
-                                   hover:text-[#0A66C2]
+                        className="text-[#0A66C2] dark:text-[#70B5F9]
+                                   hover:opacity-80
                                    transition-colors"
                     >
 
@@ -187,7 +187,7 @@ export default function Navbar() {
                         aria-expanded={isOpen}
                         aria-controls="mobile-menu"
                         className="p-2 rounded-lg
-                                   text-primary
+                                   text-[color:var(--foreground)]
                                    hover:bg-surface-hover
                                    transition-colors"
                     >
@@ -218,7 +218,7 @@ export default function Navbar() {
                             duration: reduceMotion ? 0 : 0.25
                         }}
                         className="lg:hidden overflow-hidden
-                                   bg-page border-t border-line"
+                                   bg-surface border-t border-line"
                     >
 
                         <div className="flex flex-col gap-2 p-5">
@@ -247,7 +247,7 @@ export default function Navbar() {
 
                                             ${isActive
                                                 ? 'bg-accent-soft text-accent'
-                                                : 'text-secondary hover:text-accent hover:bg-surface-hover'
+                                                : 'text-[color:var(--secondary)] hover:text-accent hover:bg-surface-hover'
                                             }
                                         `}
                                     >
@@ -294,8 +294,8 @@ export default function Navbar() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="GitHub"
-                                    className="text-secondary
-                                               hover:text-primary
+                                    className="text-[color:var(--foreground)]
+                                               hover:text-accent
                                                transition-colors"
                                 >
 
@@ -308,8 +308,8 @@ export default function Navbar() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="LinkedIn"
-                                    className="text-secondary
-                                               hover:text-[#0A66C2]
+                                    className="text-[#0A66C2] dark:text-[#70B5F9]
+                                               hover:opacity-80
                                                transition-colors"
                                 >
 

@@ -39,7 +39,11 @@ export default function ThemeToggle() {
                 flex items-center justify-center
                 rounded-xl overflow-hidden
                 bg-surface border border-line
-                hover:border-accent
+                hover:bg-accent-soft
+                hover:border-accent/50
+                focus-visible:outline-2
+                focus-visible:outline-accent
+                focus-visible:outline-offset-2
                 transition-colors duration-300
                 shrink-0
             "
@@ -69,6 +73,8 @@ export default function ThemeToggle() {
                     transition={{
                         duration: reduceMotion ? 0 : 0.2,
                     }}
+                    className="flex items-center justify-center"
+                    aria-hidden="true"
                 >
 
                     {isDark ? (
@@ -82,7 +88,7 @@ export default function ThemeToggle() {
 
                         <Moon
                             size={21}
-                            className="text-indigo-600"
+                            className="text-accent"
                         />
 
                     )}

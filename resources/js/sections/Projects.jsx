@@ -81,7 +81,7 @@ export default function Projects() {
                 >
 
                     <p
-                        className="text-indigo-400 text-sm
+                        className="text-[var(--accent)] text-sm
                                    font-medium tracking-widest mb-4"
                     >
                         02 / PROJECTS
@@ -93,11 +93,11 @@ export default function Projects() {
                                    tracking-tight mb-4"
                     >
                         Selected works
-                        <span className="text-indigo-400">.</span>
+                        <span className="text-[var(--accent)]">.</span>
                     </h2>
 
                     <p
-                        className="text-zinc-400 max-w-2xl
+                        className="text-[var(--secondary)] max-w-2xl
                                    leading-relaxed"
                     >
                         A collection of academic, professional and
@@ -129,8 +129,8 @@ export default function Projects() {
                                 transition-all duration-300
 
                                 ${activeCategory === category
-                                    ? 'bg-indigo-500 text-white border-indigo-500'
-                                    : 'bg-white/5 text-zinc-400 border-white/10 hover:border-indigo-400/40 hover:text-white'
+                                    ? 'bg-indigo-600 text-white border-indigo-600'
+                                    : 'bg-surface-alt text-[var(--secondary)] border-line hover:border-accent/40 hover:text-[var(--foreground)]'
                                 }
                             `}
                         >
@@ -188,14 +188,14 @@ export default function Projects() {
 
                         <span
                             className="text-3xl sm:text-4xl
-                                       font-bold text-indigo-400"
+                                       font-bold text-[var(--accent)]"
                         >
-                            {String(activeIndex + 1).padStart(2, '0')}
+                            {String(filteredProjects.length ? activeIndex + 1 : 0).padStart(2, '0')}
                         </span>
 
-                        <span className="text-zinc-600">/</span>
+                        <span className="text-[var(--muted)]">/</span>
 
-                        <span className="text-zinc-500">
+                        <span className="text-[var(--muted)]">
                             {String(filteredProjects.length).padStart(2, '0')}
                         </span>
 
@@ -224,8 +224,8 @@ export default function Projects() {
                                         transition-all duration-300
 
                                         ${activeIndex === index
-                                            ? 'w-8 bg-indigo-400'
-                                            : 'w-2 bg-zinc-700 hover:bg-zinc-500'
+                                            ? 'w-8 bg-accent'
+                                            : 'w-2 bg-zinc-400 dark:bg-zinc-600 hover:bg-accent'
                                         }
                                     `}
                                 />
@@ -247,13 +247,13 @@ export default function Projects() {
                             aria-label="Previous project"
                             className="p-3 sm:p-4
                                        rounded-xl
-                                       border border-white/10
-                                       bg-white/5
-                                       hover:bg-indigo-500
-                                       hover:border-indigo-500
+                                       border border-line
+                                       bg-surface-alt
+                                       hover:bg-indigo-600 hover:text-white
+                                       hover:border-indigo-600
                                        disabled:opacity-30
                                        disabled:cursor-not-allowed
-                                       disabled:hover:bg-white/5
+                                       disabled:hover:bg-surface-alt disabled:hover:text-[var(--foreground)] disabled:hover:border-line
                                        transition-all duration-300"
                         >
                             <ChevronLeft size={22} />
@@ -263,18 +263,18 @@ export default function Projects() {
                             type="button"
                             onClick={() => swiperRef.current?.slideNext()}
                             disabled={
-                                activeIndex === filteredProjects.length - 1
+                                activeIndex >= filteredProjects.length - 1
                             }
                             aria-label="Next project"
                             className="p-3 sm:p-4
                                        rounded-xl
-                                       border border-white/10
-                                       bg-white/5
-                                       hover:bg-indigo-500
-                                       hover:border-indigo-500
+                                       border border-line
+                                       bg-surface-alt
+                                       hover:bg-indigo-600 hover:text-white
+                                       hover:border-indigo-600
                                        disabled:opacity-30
                                        disabled:cursor-not-allowed
-                                       disabled:hover:bg-white/5
+                                       disabled:hover:bg-surface-alt disabled:hover:text-[var(--foreground)] disabled:hover:border-line
                                        transition-all duration-300"
                         >
                             <ChevronRight size={22} />
@@ -288,7 +288,7 @@ export default function Projects() {
                 {/* GitHub CTA */}
                 <div
                     className="mt-12 pt-8
-                               border-t border-white/10
+                               border-t border-line
                                flex flex-col sm:flex-row
                                items-start sm:items-center
                                justify-between gap-5"
@@ -300,7 +300,7 @@ export default function Projects() {
                             Interested in seeing more?
                         </h3>
 
-                        <p className="text-zinc-400 text-sm">
+                        <p className="text-[var(--secondary)] text-sm">
                             Explore my repositories and ongoing projects.
                         </p>
 
@@ -314,9 +314,9 @@ export default function Projects() {
                                    justify-center gap-3
                                    px-6 py-3.5
                                    rounded-xl
-                                   border border-white/10
-                                   hover:border-indigo-400/50
-                                   hover:bg-indigo-500/10
+                                   border border-line
+                                   hover:border-accent/50
+                                   hover:bg-accent-soft
                                    transition-all duration-300
                                    w-full sm:w-auto"
                     >
