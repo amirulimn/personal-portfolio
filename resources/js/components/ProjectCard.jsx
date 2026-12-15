@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -525,6 +526,7 @@ export default function ProjectCard({ project }) {
 
 
             {/* Fullscreen Image Gallery */}
+            {typeof document !== 'undefined' && createPortal(
             <AnimatePresence>
 
                 {isFullscreen && currentImage && (
@@ -536,10 +538,10 @@ export default function ProjectCard({ project }) {
                         role="dialog"
                         aria-modal="true"
                         aria-label="Project screenshot gallery"
-                        className="fixed inset-0 z-[100]
+                        className="fixed inset-0 z-[99999] h-[100dvh] overflow-y-auto overscroll-contain
                                    bg-black/95 text-white backdrop-blur-xl
                                    flex items-center justify-center
-                                   p-4 sm:p-10"
+                                   px-4 py-20 sm:px-10"
                         onClick={() => setIsFullscreen(false)}
                     >
 
@@ -548,7 +550,7 @@ export default function ProjectCard({ project }) {
                             autoFocus
                             onClick={() => setIsFullscreen(false)}
                             aria-label="Close fullscreen"
-                            className="absolute top-5 right-5
+                            className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 z-10
                                        p-3 rounded-full
                                        bg-white/10 hover:bg-white/20
                                        transition-colors"
@@ -565,8 +567,8 @@ export default function ProjectCard({ project }) {
                                 key={currentImage.src}
                                 src={currentImage.src}
                                 alt={currentImage.caption}
-                                className="w-full max-h-[75dvh]
-                                           min-h-40 object-contain
+                                className="block w-full max-h-[65dvh] sm:max-h-[75dvh]
+                                           object-contain
                                            rounded-xl"
                             />
 
@@ -618,7 +620,9 @@ export default function ProjectCard({ project }) {
 
                 )}
 
-            </AnimatePresence>
+            </AnimatePresence>,
+            document.body
+            )}
 
         </>
     );
